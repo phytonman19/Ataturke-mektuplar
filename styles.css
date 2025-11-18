@@ -1,0 +1,203 @@
+/* Genel ayarlar */
+* {
+  box-sizing: border-box;
+  font-family: Inter, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Body ve arkaplan */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #111;
+  background: url('https://upload.wikimedia.org/wikipedia/commons/b/b4/Flag_of_Turkey.svg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Başlık */
+.site-header {
+  background: rgba(11, 94, 215, 0.8);
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+.site-header h1 {
+  font-size: clamp(20px, 4vw, 34px);
+}
+.subtitle {
+  margin-top: 6px;
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+/* Ana container */
+.container {
+  width: min(1100px, 96%);
+  margin: 22px auto 48px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 20px;
+}
+@media(max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Kontrol paneli */
+.controls {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+}
+.controls input,
+.controls textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e6e9ef;
+  background: #fafbff;
+  margin-bottom: 8px;
+  font-size: 14px;
+  resize: vertical;
+}
+.controls textarea {
+  height: 150px;
+}
+.actions {
+  display: flex;
+  gap: 8px;
+}
+.actions button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 0;
+  background: #0b5ed7;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+.actions button#clearBtn {
+  background: #6c757d;
+}
+.hint {
+  color: #6b7280;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* Mektup kartları */
+.letters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(2, 6, 23, 0.06);
+  box-shadow: 0 6px 14px rgba(16, 24, 40, 0.04);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(2, 6, 23, 0.08);
+}
+.card .title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.card .snippet {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.35;
+  flex: 1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  border-radius: 6px;
+  padding: 6px;
+  background: linear-gradient(180deg, rgba(11, 94, 215, 0.03), transparent);
+}
+.frame {
+  border: 2px dashed rgba(11, 94, 215, 0.14);
+  padding: 8px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(250, 251, 255, 0.6));
+}
+.badge {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background: #eef5ff;
+  color: #0b5ed7;
+  padding: 6px 8px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+  border: 1px solid rgba(11, 94, 215, 0.08);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.45);
+  backdrop-filter: blur(4px);
+  padding: 24px;
+  z-index: 1200;
+}
+.modal[aria-hidden="false"] {
+  display: flex;
+}
+.modal-content {
+  max-width: 900px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.98);
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 18px 50px rgba(2, 6, 23, 0.3);
+  position: relative;
+  max-height: 90vh;
+  overflow: auto;
+}
+.modal-body {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  color: #0f1724;
+  margin-top: 8px;
+}
+.close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  border: 0;
+  background: transparent;
+  font-size: 26px;
+  cursor: pointer;
+  color: #374151;
+}
+
+/* Footer */
+.site-footer {
+  text-align: center;
+  padding: 12px;
+  color: #6b7280;
+  font-size: 13px;
+  border-top: 1px solid rgba(2,6,23,0.03);
+}

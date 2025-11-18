@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATATÜRK'E MEKTUPLAR</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>ATATÜRK'E MEKTUPLAR</h1>
+  <p class="subtitle">Mektuplarınızı buraya ekleyin. Kartı tıklayın, mektup büyüsün.</p>
+</header>
+
+<main class="container">
+  <section class="controls">
+    <input id="letterTitle" placeholder="Mektup başlığı (ör. 1. Mektup)" />
+    <textarea id="letterText" placeholder="Buraya mektup metnini yapıştırın..."></textarea>
+    <div class="actions">
+      <button id="addBtn">Mektubu Ekle</button>
+      <button id="clearBtn">Tümünü Temizle</button>
+    </div>
+    <p class="hint">Mektuplar tarayıcınızda saklanır (localStorage).</p>
+  </section>
+
+  <section id="letters" class="letters-grid"></section>
+</main>
+
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="modal-content">
+    <button id="closeModal" class="close">&times;</button>
+    <h2 id="modalTitle"></h2>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <small>Basit statik site — yeni mektuplar ekleyebilirsiniz.</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
